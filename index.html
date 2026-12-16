@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>DORENA — Event Organizer Turnamen Game &amp; Esports</title>
+<meta name="claude:search" content="Prototipe interaktif DORENA, platform sosial event organizer turnamen game dan esports. Pengguna melihat turnamen, mendaftarkan tim, memainkan bracket, dan membaca feed komunitas. Tampilan gelap dengan aksen merah. Mirip portal turnamen esports.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0D;--card:#16161C;--card2:#1E1E25;--red:#E2192B;--tx:#F8F8FA;--mu:#AEB0B9;--dim:#5D606A;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.55 "Plus Jakarta Sans","Aptos","Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(10,10,13,.94);border-bottom:1px solid var(--card2)}
+.bar{max-width:1060px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em}.brand img{width:36px;height:36px;border-radius:6px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav a{color:var(--mu);text-decoration:none;padding:7px 13px;border-radius:7px;font-weight:600;font-size:14px;white-space:nowrap}
+nav a.on{background:var(--red);color:#fff}nav a:hover:not(.on){background:var(--card2);color:var(--tx)}
+main{max-width:1060px;margin:auto;padding:28px 18px 50px}.v{display:none}.v.on{display:block}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.05;margin:0 0 14px;font-weight:800}h2{font-size:26px;margin:0 0 6px}h3{margin:0 0 6px;font-size:16px}
+.sub{color:var(--mu);max-width:60ch;margin:0 0 22px}.rule{width:44px;height:3px;background:var(--red);margin:10px 0 18px}
+.hero{display:grid;grid-template-columns:1fr 10px;gap:28px;padding:34px 0 24px;border-bottom:1px solid var(--card2);margin-bottom:28px}
+.hero:after{content:"";background:var(--red);grid-column:2;grid-row:1;border-radius:2px}
+.tag{display:inline-block;background:var(--red);font-size:11px;font-weight:800;padding:3px 10px;border-radius:4px;margin-bottom:14px}
+.btn{background:var(--red);color:#fff;border:0;padding:10px 18px;border-radius:8px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.btn:hover{background:#c4111f}.btn.g{background:var(--card2);color:var(--tx)}.btn:disabled{background:var(--card2);color:var(--mu);cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--card2);border-top:3px solid var(--red);border-radius:10px;padding:16px}.c p{margin:0;color:var(--mu);font-size:14px}
+.c.p{border-top-color:var(--card2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.st{background:var(--card);border:1px solid var(--card2);color:var(--tx);border-radius:10px;padding:14px;text-align:left;cursor:pointer;font:inherit}
+.st b{color:var(--red);display:block;font-size:20px}.st.on{border-color:var(--red);background:var(--card2)}
+.note{background:var(--red);border-radius:8px;padding:12px 16px;font-weight:600;margin-top:10px}
+.chips{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.chip{background:var(--card);border:1px solid var(--card2);color:var(--mu);padding:6px 14px;border-radius:99px;cursor:pointer;font:600 13px inherit;font-family:inherit}.chip.on{background:var(--red);color:#fff;border-color:var(--red)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}.meta span{background:var(--card2);font-size:12px;color:var(--mu);padding:2px 9px;border-radius:5px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;align-items:center;overflow-x:auto;min-width:0}
+.col{display:grid;gap:14px;min-width:170px}.m{background:var(--card);border:1px solid var(--card2);border-radius:10px;overflow:hidden}
+.m small{display:block;padding:5px 12px;color:var(--red);font-weight:800;font-size:11px;background:var(--card2)}
+.t{display:flex;justify-content:space-between;width:100%;padding:10px 12px;background:none;border:0;border-top:1px solid var(--card2);color:var(--tx);font:600 14px inherit;font-family:inherit;cursor:pointer}
+.t:hover{background:var(--card2)}.t.w{background:rgba(226,25,43,.18)}.t.w:after{content:"WIN";color:var(--red);font-size:11px;font-weight:800}.t:disabled{color:var(--dim);cursor:default}
+.champ{text-align:center;padding:16px;border:1px dashed var(--red);border-radius:10px;margin-top:16px;font-weight:800}
+.post{background:var(--card);border:1px solid var(--card2);border-radius:10px;padding:14px;margin-bottom:12px}
+.av{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--card2);color:var(--red);font-weight:800;margin-right:10px;vertical-align:middle}
+.role{font-size:11px;background:var(--card2);color:var(--mu);padding:1px 8px;border-radius:5px;margin-left:6px}
+.like{background:none;border:0;color:var(--mu);cursor:pointer;font:600 13px inherit;font-family:inherit;padding:4px 0}.like.on{color:var(--red)}
+input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--dim);color:var(--tx);border-radius:8px;padding:10px;font:inherit;margin:4px 0 12px}
+label{font-size:13px;color:var(--mu)}input:focus,select:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;place-items:center;z-index:9;padding:16px}.ov.on{display:grid}
+.md{background:var(--card);border:1px solid var(--card2);border-top:3px solid var(--red);border-radius:12px;padding:22px;width:min(440px,100%);max-height:90vh;overflow:auto}
+.tb{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}.tb td,.tb th{padding:10px 12px;border-bottom:1px solid var(--card2);text-align:left}.tb th{color:var(--red);font-size:12px}
+footer{border-top:1px solid var(--card2);padding:22px 18px;color:var(--mu);font-size:13px;max-width:1060px;margin:auto}
+footer b{color:var(--tx)}.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--red);padding:10px 18px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.on{opacity:1}
+@media(max-width:700px){.steps{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}.hero:after{display:none}nav{margin-left:0;width:100%}}
+</style></head><body>
+<header><div class="bar"><div class="brand"><img alt="Logo DORENA" src="data:image/jpeg;base64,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">DORENA</div>
+<nav id="nav"><a href="#beranda">Beranda</a><a href="#turnamen">Turnamen</a><a href="#bracket">Bracket</a><a href="#komunitas">Komunitas</a><a href="#tentang">Tentang &amp; Kontak</a></nav></div></header>
+<main>
+<section class="v" id="beranda">
+<div class="hero"><div><span class="tag">PITCH DECK • MIC 2026</span><h1>Kompetisi lebih tertata untuk semua pemain.</h1>
+<p class="sub">DORENA adalah Event Organizer Turnamen Game &amp; Esports — solusi untuk pemain, komunitas, sekolah, dan mitra. Layanan online maupun offline.</p>
+<button class="btn" onclick="go('turnamen')">Lihat Turnamen</button> <button class="btn g" onclick="go('tentang')">Jadi Mitra</button></div></div>
+<h2>Masalah Nyata di Lapangan</h2><div class="rule"></div>
+<div class="grid"><div class="c"><h3>Pendaftaran</h3><p>Informasi peserta dan tim tersebar di berbagai chat atau formulir, sehingga sulit direkap.</p></div>
+<div class="c"><h3>Pengelolaan</h3><p>Jadwal, bracket, aturan, dan hasil pertandingan membutuhkan koordinasi panitia yang rapi.</p></div>
+<div class="c"><h3>Kepercayaan</h3><p>Peserta butuh aturan jelas, pertandingan sportif, dan informasi hadiah yang transparan.</p></div></div>
+<h2 style="margin-top:34px">Satu Alur, Kompetisi Lebih Tertata</h2><div class="rule"></div>
+<div class="steps" id="steps"></div><div class="note" id="stepnote"></div>
+<h2 style="margin-top:34px">Siapa yang Membutuhkan DORENA?</h2><div class="rule"></div>
+<div class="grid"><div class="c p"><h3>Pemain &amp; Tim</h3><p>Mencari kompetisi yang jelas, terjangkau, dan sportif.</p></div><div class="c p"><h3>Komunitas Game</h3><p>Membutuhkan partner untuk mengadakan event.</p></div><div class="c p"><h3>Sekolah &amp; Kampus</h3><p>Ingin mengadakan turnamen tanpa membangun tim EO sendiri.</p></div><div class="c p"><h3>Gaming Center</h3><p>Peluang kolaborasi event dan aktivasi pengunjung.</p></div><div class="c p"><h3>Sponsor / Brand</h3><p>Mencari kanal promosi ke komunitas gaming.</p></div></div>
+</section>
+<section class="v" id="turnamen"><h2>Turnamen</h2><div class="rule"></div><p class="sub">Contoh turnamen untuk prototipe. Pilih satu, lalu daftarkan tim melalui formulir registrasi.</p>
+<div class="chips" id="chips"></div><div class="grid" id="tgrid"></div></section>
+<section class="v" id="bracket"><h2>Bracket &amp; Jadwal</h2><div class="rule"></div><p class="sub">Klik nama tim untuk menetapkan pemenang pertandingan dan lihat bracket maju otomatis.</p>
+<div class="bk" id="bk"></div><div id="champ"></div><p style="margin-top:14px"><button class="btn g" onclick="resetBk()">Reset bracket</button></p></section>
+<section class="v" id="komunitas"><h2>Komunitas</h2><div class="rule"></div><p class="sub">Ruang bagi pemain, komunitas, dan mitra untuk berbagi info turnamen.</p>
+<div class="post"><label for="np">Bagikan sesuatu</label><textarea id="np" rows="2" placeholder="Cari tim mabar, info scrim, atau pengumuman event…"></textarea><button class="btn" onclick="addPost()">Kirim</button></div><div id="feed"></div></section>
+<section class="v" id="tentang"><h2>Nilai Nyata, Solusi Berbeda</h2><div class="rule"></div><p class="sub">DORENA menawarkan pengelolaan acara, bukan sekadar tempat pendaftaran.</p>
+<table class="tb"><tr><th>ALTERNATIF SAAT INI</th><th>SOLUSI DORENA</th><th>PEMBEDA / NILAI</th></tr>
+<tr><td>Koordinasi tersebar di chat</td><td><b>Alur pendaftaran dan informasi terpusat</b></td><td>Komunikasi lebih terstruktur</td></tr>
+<tr><td>Jadwal dan bracket dibuat manual</td><td><b>Pengelolaan jadwal dan bracket</b></td><td>Mengurangi kebingungan operasional</td></tr>
+<tr><td>Aturan dan hadiah kurang tersampaikan</td><td><b>Informasi aturan dan hadiah dipublikasikan</b></td><td>Transparansi dan kepercayaan</td></tr></table>
+<h2 style="margin-top:34px">Model Pendapatan &amp; Keberlanjutan</h2><div class="rule"></div>
+<div class="grid"><div class="c"><h3>Pembayar</h3><p>Peserta / tim, sekolah, kampus, komunitas, mitra.</p></div><div class="c"><h3>Pendapatan</h3><p>Biaya pendaftaran, jasa EO, sponsor, layanan tambahan.</p></div><div class="c"><h3>Saluran</h3><p>TikTok, Instagram, WhatsApp, Discord, komunitas, kemitraan.</p></div><div class="c"><h3>Biaya utama</h3><p>Hadiah, venue, jaringan, promosi, perlengkapan, SDM.</p></div></div>
+<p class="sub" style="margin-top:10px;font-size:13px">Seluruh proyeksi keuangan merupakan asumsi perencanaan awal — bukan jaminan ROI atau BEP.</p>
+<h2 style="margin-top:34px">Belajar, Menguji, dan Berkembang</h2><div class="rule"></div>
+<div class="grid"><div class="c"><span class="tag">TAHAP 01</span><h3>Sudah Disiapkan</h3><p>Identitas merek, konsep layanan EO, dan rancangan model bisnis.</p></div><div class="c"><span class="tag">TAHAP 02</span><h3>Validasi Pasar</h3><p>Sebarkan survei, wawancara komunitas, dan uji minat calon peserta.</p></div><div class="c"><span class="tag">TAHAP 03</span><h3>Pilot &amp; Kemitraan</h3><p>Jalankan turnamen percontohan, evaluasi, lalu bangun kerja sama.</p></div></div>
+<h2 style="margin-top:34px">Hubungi Kami</h2><div class="rule"></div>
+<div class="grid"><div class="c"><h3>Kontak DORENA</h3><p>Nama tim: [Isi nama tim]<br>Anggota: [Isi nama anggota]<br>WhatsApp: [Isi nomor]<br>Instagram: [Isi akun]<br>TikTok: [Isi akun]<br>Discord: [Isi tautan]</p></div>
+<div class="c"><label for="cn">Nama</label><input id="cn"><label for="cm">Pesan / ajakan kemitraan</label><textarea id="cm" rows="3"></textarea><button class="btn" onclick="sendC()">Kirim pesan</button></div></div>
+<div class="note" style="text-align:center;margin-top:24px">DORENA | PLAY. COMPETE. GROW.</div></section>
+</main>
+<footer><b>DORENA • MIC 2026</b> — Prototipe visual layanan yang direncanakan, bukan aplikasi aktif atau produk final. Fitur dan platform final mengikuti hasil validasi pengguna. Seluruh data turnamen dan postingan adalah contoh.</footer>
+<div class="ov" id="ov"><div class="md" id="md"></div></div><div class="toast" id="toast"></div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var views=["beranda","turnamen","bracket","komunitas","tentang"];
+function go(v){location.hash=v}
+function route(){var h=location.hash.slice(1);if(views.indexOf(h)<0)h="beranda";
+views.forEach(function(v){$(v).classList.toggle("on",v===h)});
+[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});window.scrollTo(0,0)}
+addEventListener("hashchange",route);
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},2200)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+/* alur */
+var S=[["RANCANG","Tentukan game, format, aturan, hadiah, dan jadwal."],["DAFTARKAN","Kelola pendaftaran, data tim, dan verifikasi peserta."],["JALANKAN","Atur bracket, admin pertandingan, hasil, dan komunikasi."],["EVALUASI","Publikasikan hasil, dokumentasi, dan evaluasi acara."]];
+function step(i){$("steps").innerHTML=S.map(function(s,k){return '<button class="st'+(k===i?' on':'')+'" onclick="step('+k+')"><b>0'+(k+1)+'</b>'+s[0]+'</button>'}).join("");$("stepnote").textContent=S[i][1]}
+step(0);
+/* turnamen */
+var T=[{n:"Mobile Legends Open Cup",g:"Mobile Legends",m:"Online",d:"Sabtu, 10:00",f:"Rp25.000/tim",p:"Rp1.000.000"},{n:"Valorant Campus Clash",g:"Valorant",m:"Offline",d:"Minggu, 09:00",f:"Rp50.000/tim",p:"Rp2.000.000"},{n:"Free Fire Pelajar League",g:"Free Fire",m:"Online",d:"Sabtu, 13:00",f:"Rp15.000/tim",p:"Rp750.000"},{n:"EA FC Gaming Center Night",g:"EA FC",m:"Offline",d:"Jumat, 19:00",f:"Rp20.000/orang",p:"Rp500.000"}];
+var flt="Semua",reg={};
+function chips(){$("chips").innerHTML=["Semua","Online","Offline"].map(function(c){return '<button class="chip'+(c===flt?' on':'')+'" onclick="flt=\''+c+'\';chips();tl()">'+c+'</button>'}).join("")}
+function tl(){$("tgrid").innerHTML=T.map(function(t,i){if(flt!=="Semua"&&t.m!==flt)return"";return '<div class="c"><h3>'+t.n+'</h3><div class="meta"><span>'+t.g+'</span><span>'+t.m+'</span><span>'+t.d+'</span></div><p>Biaya: '+t.f+'<br>Total hadiah: '+t.p+' (aturan &amp; hadiah dipublikasikan)</p><p style="margin-top:12px"><button class="btn" '+(reg[i]?'disabled':'')+' onclick="openReg('+i+')">'+(reg[i]?'Terdaftar: '+esc(reg[i]):'Daftar')+'</button></p></div>'}).join("")}
+chips();tl();
+function openReg(i){var t=T[i];$("md").innerHTML='<h2>Registrasi</h2><p class="sub">'+t.n+'</p><label for="r1">Nama tim</label><input id="r1"><label for="r2">ID pemain</label><input id="r2"><label for="r3">Pilihan game</label><select id="r3"><option>'+t.g+'</option></select><label for="r4">Kontak kapten</label><input id="r4" placeholder="WhatsApp / Discord"><div class="row"><button class="btn g" onclick="cl()">Batal</button><button class="btn" onclick="sub('+i+')">Kirim pendaftaran</button></div>';$("ov").classList.add("on")}
+function cl(){$("ov").classList.remove("on")}
+function sub(i){var n=$("r1").value.trim();if(!n||!$("r2").value.trim()||!$("r4").value.trim()){toast("Lengkapi semua kolom dulu");return}reg[i]=n;cl();tl();toast("Pendaftaran "+n+" terkirim (simulasi)")}
+$("ov").addEventListener("click",function(e){if(e.target===$("ov"))cl()});
+/* bracket */
+var B;function resetBk(){B={a:["TEAM A","TEAM B"],b:["TEAM C","TEAM D"],wa:null,wb:null,wf:null};bk()}
+function pick(k,t){B[k]=t;if(k==="wa"||k==="wb")B.wf=null;bk()}
+function mt(lbl,time,k,x,y){var s=B[k];return '<div class="m"><small>'+lbl+' • '+time+'</small>'+[x,y].map(function(t){return t?'<button class="t'+(s===t?' w':'')+'" onclick="pick(\''+k+'\',\''+t+'\')">'+t+'</button>':'<button class="t" disabled>Menunggu…</button>'}).join("")+'</div>'}
+function bk(){$("bk").innerHTML='<div class="col">'+mt("MATCH 01","10:00","wa",B.a[0],B.a[1])+mt("MATCH 02","11:00","wb",B.b[0],B.b[1])+'</div><div class="col">'+mt("MATCH 03","13:00","wf",B.wa,B.wb)+'</div><div class="col"><div class="m"><small>FINAL • 15:00</small><button class="t'+(B.wf?' w':'')+'" disabled style="color:var(--tx)">'+(B.wf||"Juara menunggu…")+'</button></div></div>';
+$("champ").innerHTML=B.wf?'<div class="champ">Juara: '+B.wf+' — selamat! Hasil dipublikasikan ke komunitas.</div>':""}
+resetBk();
+/* komunitas */
+var P=[{u:"Rani",r:"Pemain",t:"Ada yang mau gabung tim Mobile Legends buat Open Cup? Butuh 1 jungler.",l:12},{u:"Komunitas Arena Malang",r:"Komunitas",t:"Kami cari partner EO untuk turnamen gathering bulan depan. Siapa yang bisa kolaborasi?",l:27},{u:"SMAN Contoh",r:"Sekolah",t:"Pengin bikin turnamen antar kelas tanpa bikin panitia sendiri. Ada rekomendasi format?",l:8},{u:"Admin DORENA",r:"EO",t:"Aturan dan rincian hadiah semua turnamen sudah dipublikasikan di halaman Turnamen.",l:41}];
+var liked={};
+function feed(){$("feed").innerHTML=P.map(function(p,i){return '<div class="post"><span class="av">'+esc(p.u[0])+'</span><b>'+esc(p.u)+'</b><span class="role">'+p.r+'</span><p style="margin:10px 0 6px">'+esc(p.t)+'</p><button class="like'+(liked[i]?' on':'')+'" onclick="lk('+i+')">'+(liked[i]?'♥':'♡')+' '+(p.l+(liked[i]?1:0))+'</button></div>'}).join("")}
+function lk(i){liked[i]=!liked[i];feed()}
+function addPost(){var v=$("np").value.trim();if(!v)return;P.unshift({u:"Kamu",r:"Pemain",t:v,l:0});var n={};Object.keys(liked).forEach(function(k){n[+k+1]=liked[k]});liked=n;$("np").value="";feed();toast("Postingan terkirim")}
+feed();
+function sendC(){if(!$("cn").value.trim()||!$("cm").value.trim()){toast("Isi nama dan pesan");return}$("cn").value="";$("cm").value="";toast("Pesan terkirim (simulasi)")}
+route();
+</script></body></html>
